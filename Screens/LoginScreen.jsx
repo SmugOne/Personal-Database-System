@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 
-export default function Login() {
+export default function Login({ navigation }) {
   return (
     <View style={styles.container}>
       <View style={styles.container2}>
@@ -16,7 +16,10 @@ export default function Login() {
 
         <TouchableOpacity 
           style={styles.button} 
-          onPress={() => console.log('Sign-up pressed')}
+          onPress={() => {
+            console.log('Sign-up pressed');
+            navigation.navigate("Signup");
+          }}
         >
           <Text style={styles.buttonText}>Sign-up</Text>
         </TouchableOpacity>
