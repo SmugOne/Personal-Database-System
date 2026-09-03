@@ -1,8 +1,8 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { useNavigation, createStaticNavigation, NavigationContainer } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 
-export default function App(){
+export default function LoginScreen(){
   const navigation = useNavigation();
 
   return (
@@ -13,7 +13,7 @@ export default function App(){
       <TouchableOpacity 
         style={styles.button} 
         onPress={() => {
-          navigation.navigate("Main");
+          navigation.navigate("SecurityEntry");
           console.log('Login pressed');
         }}
       >
@@ -30,6 +30,17 @@ export default function App(){
       >
         <Text style={styles.buttonText}>Sign-up</Text>
       </TouchableOpacity>
+
+        {/* Local Entry button*/}
+      <TouchableOpacity 
+        style={styles.button} 
+        onPress={() => {
+          navigation.navigate("Main");
+          console.log('Local Entry pressed');
+        }}
+      >
+        <Text style={styles.buttonText}>Continue without logging in</Text>
+      </TouchableOpacity>
     </View>
   );
 }
@@ -44,6 +55,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+    height: '100%',
   },
   title: {
     fontSize: 20,
@@ -53,7 +65,7 @@ const styles = StyleSheet.create({
   },
   button: {
     marginVertical: 6,
-    paddingVertical: 10,
+    paddingVertical: 20,
     paddingHorizontal: 20,
     backgroundColor: '#007AFF',
     borderRadius: 6,
