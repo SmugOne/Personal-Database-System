@@ -6,4 +6,4 @@ export default function App() {
 //Index-> App(This one)-> Navigation.js -> LoginScreen.jsx
 //Navigation is separate
 
-//npm to start
+//npx to start
