@@ -57,6 +57,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: '100%',
   },
+  background: {
+    flex: 1,
+    backgroundColor: '#ffffff',
+  },
   title: {
     fontSize: 20,
     fontWeight: 'bold',
