@@ -1,46 +1,49 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { useNavigation, createStaticNavigation, NavigationContainer } from "@react-navigation/native";
 
-export default function Login({ navigation }) {
+export default function App(){
+  const navigation = useNavigation();
+
   return (
     <View style={styles.container}>
-      <View style={styles.container2}>
-        <Text style={styles.title}>Login</Text>
+      <Text style={styles.title}>Login</Text>
 
-        <TouchableOpacity 
-          style={styles.button} 
-          onPress={() => console.log('Login pressed')}
-        >
-          <Text style={styles.buttonText}>Login</Text>
-        </TouchableOpacity>
+      {/* Login button*/}
+      <TouchableOpacity 
+        style={styles.button} 
+        onPress={() => {
+          navigation.navigate("Main");
+          console.log('Login pressed');
+        }}
+      >
+        <Text style={styles.buttonText}>Login</Text>
+      </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.button} 
-          onPress={() => {
-            console.log('Sign-up pressed');
-            navigation.navigate("Signup");
-          }}
-        >
-          <Text style={styles.buttonText}>Sign-up</Text>
-        </TouchableOpacity>
-      </View>
+      {/* Sign-up button*/}
+      <TouchableOpacity 
+        style={styles.button} 
+        onPress={() => {
+          navigation.navigate("Signup");
+          console.log('Sign-up pressed');
+        }}
+      >
+        <Text style={styles.buttonText}>Sign-up</Text>
+      </TouchableOpacity>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  container2: {
     backgroundColor: '#1cabdf',
     padding: 20,
     borderRadius: 10,
+    display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     fontSize: 20,

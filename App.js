@@ -1,9 +1,9 @@
-import Login from './Screens/LoginScreen';
+import Navigation from './Navigation';
 export default function App() {
-    return <Login/>;
+    return <Navigation/>;
 };
 //Direct link to Loginscreen after entry where: 
-//Index-> App(This one)-> LoginScreen
+//Index-> App(This one)-> Navigation.js -> LoginScreen.jsx
 //Navigation is separate
 
 //npm to start
