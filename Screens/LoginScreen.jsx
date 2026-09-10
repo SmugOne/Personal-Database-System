@@ -17,7 +17,7 @@ export default function LoginScreen(){
       />
       </View>
     
-    <View style={styles.ButtonBackground}>
+    <View style={styles.ButtonContainer}>
     <Text style={styles.title}>Login</Text>
 
       {/* Login button*/}
@@ -66,8 +66,7 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     height: '100%',
   },
-    ButtonBackground: {
-    backgroundColor: '#98c1d0',
+    ButtonContainer: {
     padding: 1,
     borderRadius: 1,
     display: 'flex',

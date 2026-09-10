@@ -3,15 +3,14 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { Link } from "@react-navigation/native";
 
-import Navigation from "../Navigation";
-
 export default function Signup() {
+  const navigation = useNavigation();
+
   return (
     <View style={styles.container}>
         <Text style={styles.title}>Sign Up</Text>
     </View>
   );
-  const Navigation = useNavigation();
 }
 
 const styles = StyleSheet.create({
