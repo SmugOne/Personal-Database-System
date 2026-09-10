@@ -1,13 +1,24 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import {Center, Button} from "@/components/ui/gluestack-ui-provider";
+import {Image} from "@/components/ui/image";
 
 export default function LoginScreen(){
   const navigation = useNavigation();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+    <View style={styles.background}>
+      <View style={styles.LogoContainer}>
+      <Image
+        size = "full"
+        source={require('@/components/ui/image/Logo.png')}
+        alt="Logo"
+      />
+      </View>
+    
+    <View style={styles.ButtonBackground}>
+    <Text style={styles.title}>Login</Text>
 
       {/* Login button*/}
       <TouchableOpacity 
@@ -41,15 +52,24 @@ export default function LoginScreen(){
       >
         <Text style={styles.buttonText}>Continue without logging in</Text>
       </TouchableOpacity>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    backgroundColor: '#1cabdf',
+  background: {
+    backgroundColor: '#98c1d0',
     padding: 20,
     borderRadius: 10,
+    display: 'flex',
+    maxWidth: '100%',
+    height: '100%',
+  },
+    ButtonBackground: {
+    backgroundColor: '#98c1d0',
+    padding: 1,
+    borderRadius: 1,
     display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',
@@ -57,9 +77,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: '100%',
   },
-  background: {
+  LogoContainer: {
     flex: 1,
     backgroundColor: '#ffffff',
+    padding: 20,
+    display: 'flex',
+    alignItems: 'center',
+    maxWidth: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
   },
   title: {
     fontSize: 20,
