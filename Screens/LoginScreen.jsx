@@ -3,12 +3,13 @@ import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import {Center, Button} from "@/components/ui/gluestack-ui-provider";
 import {Image} from "@/components/ui/image";
+import {LinearGradient} from "expo-linear-gradient";
 
 export default function LoginScreen(){
   const navigation = useNavigation();
 
   return (
-    <View style={styles.background}>
+    <LinearGradient colors={['#c28f8e', '#7b1413']} style={styles.background}>
       <View style={styles.LogoContainer}>
       <Image
         size = "full"
@@ -53,22 +54,20 @@ export default function LoginScreen(){
         <Text style={styles.buttonText}>Continue without logging in</Text>
       </TouchableOpacity>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   background: {
-    backgroundColor: '#98c1d0',
     padding: 20,
     borderRadius: 10,
     display: 'flex',
     maxWidth: '100%',
     height: '100%',
   },
-    ButtonContainer: {
-    padding: 1,
-    borderRadius: 1,
+  ButtonContainer: {
+    flex: 3,
     display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',
@@ -79,7 +78,6 @@ const styles = StyleSheet.create({
   LogoContainer: {
     flex: 1,
     backgroundColor: '#ffffff',
-    padding: 20,
     display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',

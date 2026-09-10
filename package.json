@@ -11,6 +11,7 @@
     "@react-navigation/native-stack": "^7.18.9",
     "command": "^1.1.1",
     "expo": "~57.0.21",
+    "expo-linear-gradient": "~57.0.1",
     "expo-status-bar": "~57.0.1",
     "nativewind": "^5.0.0-preview.2",
     "react": "19.2.3",
