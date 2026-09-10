@@ -1,6 +1,6 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import {View, Text, StyleSheet, TouchableOpacity, } from "react-native";
+import {useNavigation } from "@react-navigation/native";
 import {Center, Button} from "@/components/ui/gluestack-ui-provider";
 import {Image} from "@/components/ui/image";
 import {LinearGradient} from "expo-linear-gradient";
@@ -10,6 +10,8 @@ export default function LoginScreen(){
 
   return (
     <LinearGradient colors={['#c28f8e', '#7b1413']} style={styles.background}>
+      
+      {/*Logo*/}
       <View style={styles.LogoContainer}>
       <Image
         size = "full"
@@ -17,13 +19,12 @@ export default function LoginScreen(){
         alt="Logo"
       />
       </View>
-    
+
+    <Text style={[styles.title, {alignSelf: 'center'}]}>Login</Text> 
     <View style={styles.ButtonContainer}>
-    <Text style={styles.title}>Login</Text>
 
       {/* Login button*/}
-      <TouchableOpacity 
-        style={styles.button} 
+      <TouchableOpacity style={styles.button} 
         onPress={() => {
           navigation.navigate("SecurityEntry");
           console.log('Login pressed');
@@ -32,9 +33,9 @@ export default function LoginScreen(){
         <Text style={styles.buttonText}>Login</Text>
       </TouchableOpacity>
 
+
       {/* Sign-up button*/}
-      <TouchableOpacity 
-        style={styles.button} 
+      <TouchableOpacity style={styles.button} 
         onPress={() => {
           navigation.navigate("Signup");
           console.log('Sign-up pressed');
@@ -43,23 +44,24 @@ export default function LoginScreen(){
         <Text style={styles.buttonText}>Sign-up</Text>
       </TouchableOpacity>
 
+
         {/* Local Entry button*/}
-      <TouchableOpacity 
-        style={styles.button} 
+      <TouchableOpacity style={styles.buttonContinue} 
         onPress={() => {
           navigation.navigate("Main");
           console.log('Local Entry pressed');
         }}
       >
-        <Text style={styles.buttonText}>Continue without logging in</Text>
+        <Text style={[styles.buttonText, {fontSize: 9},]}>Continue without logging in</Text>
       </TouchableOpacity>
+
       </View>
     </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  background: {
+  background: { //refer to LinearGradient for bg color
     padding: 20,
     borderRadius: 10,
     display: 'flex',
@@ -77,7 +79,6 @@ const styles = StyleSheet.create({
   },
   LogoContainer: {
     flex: 1,
-    backgroundColor: '#ffffff',
     display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',
@@ -92,16 +93,27 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   button: {
-    marginVertical: 6,
+    appearance: 'ghost',
+    marginVertical: 9,
     paddingVertical: 20,
     paddingHorizontal: 40,
     backgroundColor: '#007AFF',
-    borderRadius: 6,
+    borderRadius: 50,
     width: '40%',
     alignItems: 'center',
+  },
+  buttonContinue: {
+    marginVertical: 80,
+    paddingVertical: 20,
+    paddingHorizontal: 50,
+    backgroundColor: '#007AFF',
+    borderRadius: 50,
+    width: '60%',
+
   },
   buttonText: {
     color: '#ffffff',
     fontWeight: '600',
+    indent: 50,
   },
 });
