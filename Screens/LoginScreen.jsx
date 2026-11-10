@@ -24,7 +24,7 @@ export default function LoginScreen(){
     <View style={styles.ButtonContainer}>
 
       {/* Login button*/}
-      <TouchableOpacity style={styles.button} 
+      <TouchableOpacity style={[styles.button, {}]} 
         onPress={() => {
           navigation.navigate("SecurityEntry");
           console.log('Login pressed');
@@ -45,7 +45,7 @@ export default function LoginScreen(){
       </TouchableOpacity>
 
 
-        {/* Local Entry button*/}
+        {/*Local Entry button*/}
       <TouchableOpacity style={styles.buttonContinue} 
         onPress={() => {
           navigation.navigate("Main");
