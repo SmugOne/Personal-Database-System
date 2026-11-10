@@ -43,7 +43,7 @@ export default function LoginScreen(){
       >
         <Text style={styles.buttonText}>Sign-up</Text>
       </TouchableOpacity>
-
+        
 
         {/*Local Entry button*/}
       <TouchableOpacity style={styles.buttonContinue} 
