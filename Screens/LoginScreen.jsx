@@ -2,14 +2,13 @@ import React from "react";
 import {View, Text, StyleSheet, TouchableOpacity, } from "react-native";
 import {useNavigation } from "@react-navigation/native";
 import {Center, Button} from "@/components/ui/gluestack-ui-provider";
-import {Image} from "@/components/ui/image";
-import {LinearGradient} from "expo-linear-gradient";
+import {Image} from 'react-native';
 
 export default function LoginScreen(){
   const navigation = useNavigation();
 
   return (
-    <LinearGradient colors={['#c28f8e', '#7b1413']} style={styles.background}>
+    <View style={[styles.background, { backgroundColor: '#7b1413' }]}>
       
       {/*Logo*/}
       <View style={styles.LogoContainer}>
@@ -56,12 +55,12 @@ export default function LoginScreen(){
       </TouchableOpacity>
 
       </View>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  background: { //refer to LinearGradient for bg color
+  background: { 
     padding: 20,
     borderRadius: 10,
     display: 'flex',
