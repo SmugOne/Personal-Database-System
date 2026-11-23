@@ -1,29 +1,35 @@
 import React from "react";
 import {View, Text, StyleSheet, TouchableOpacity, } from "react-native";
 import {useNavigation } from "@react-navigation/native";
-import {Center, Button} from "@/components/ui/gluestack-ui-provider";
+//import {Center, Button} from "@/components/ui/gluestack-ui-provider";
 import {Image} from 'react-native';
 
 export default function LoginScreen(){
   const navigation = useNavigation();
 
   return (
-    <View style={[styles.background, { backgroundColor: '#7b1413' }]}>
+    <View style={[styles.background, { backgroundColor: '#FFFFFF' }]}>
+
+      <View style={styles.block}>
+      </View>
       
       {/*Logo*/}
-      <View style={styles.LogoContainer}>
+      <View style={styles.logoContainer}>
       <Image
-        size = "full"
         source={require('@/components/ui/image/Logo.png')}
-        alt="Logo"
+        style={{ 
+          top: 100,
+          bottom: 100,
+          width: 700, 
+          height: 176, 
+          resizeMode: 'center',
+        }}
       />
       </View>
 
-    <Text style={[styles.title, {alignSelf: 'center'}]}>Login</Text> 
-    <View style={styles.ButtonContainer}>
-
-      {/* Login button*/}
-      <TouchableOpacity style={[styles.button, {}]} 
+    <View style={[styles.ButtonContainer, {top: 20}]}>
+      {/*Login button*/}
+      <TouchableOpacity style={[styles.button]} 
         onPress={() => {
           navigation.navigate("SecurityEntry");
           console.log('Login pressed');
@@ -32,8 +38,7 @@ export default function LoginScreen(){
         <Text style={styles.buttonText}>Login</Text>
       </TouchableOpacity>
 
-
-      {/* Sign-up button*/}
+      {/*Sign-up button*/}
       <TouchableOpacity style={styles.button} 
         onPress={() => {
           navigation.navigate("Signup");
@@ -76,14 +81,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: '100%',
   },
-  LogoContainer: {
-    flex: 1,
-    display: 'flex',
-    alignItems: 'center',
-    maxWidth: '100%',
-    alignItems: 'center',
+  logoContainer: {
     justifyContent: 'center',
-    height: '100%',
+    alignItems: 'center',
+    bottom: 100,
   },
   title: {
     fontSize: 20,
@@ -92,11 +93,10 @@ const styles = StyleSheet.create({
     color: '#fff',
   },
   button: {
-    appearance: 'ghost',
     marginVertical: 9,
     paddingVertical: 20,
     paddingHorizontal: 40,
-    backgroundColor: '#007AFF',
+    backgroundColor: '#98C1D0',
     borderRadius: 50,
     width: '40%',
     alignItems: 'center',
@@ -105,14 +105,18 @@ const styles = StyleSheet.create({
     marginVertical: 80,
     paddingVertical: 20,
     paddingHorizontal: 50,
-    backgroundColor: '#007AFF',
+    backgroundColor: '#98C1D0',
     borderRadius: 50,
     width: '60%',
-
+  },
+  block: {
+    backgroundColor: '#98C1D0',
+    height: '10%',
+    display: 'flex',
+    alignItems: 'center',
   },
   buttonText: {
     color: '#ffffff',
     fontWeight: '600',
-    indent: 50,
   },
 });
