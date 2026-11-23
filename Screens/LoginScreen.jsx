@@ -1,5 +1,5 @@
 import React from "react";
-import {View, Text, StyleSheet, TouchableOpacity, } from "react-native";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView} from "react-native";
 import {useNavigation } from "@react-navigation/native";
 //import {Center, Button} from "@/components/ui/gluestack-ui-provider";
 import {Image} from 'react-native';
@@ -9,7 +9,8 @@ export default function LoginScreen(){
 
   return (
     <View style={[styles.background, { backgroundColor: '#FFFFFF' }]}>
-
+      <ScrollView>
+        
       <View style={styles.block}>
       </View>
       
@@ -18,16 +19,15 @@ export default function LoginScreen(){
       <Image
         source={require('@/components/ui/image/Logo.png')}
         style={{ 
-          top: 100,
-          bottom: 100,
-          width: 700, 
-          height: 176, 
+          width: '100%', 
+          height: 120, 
+          padding: 20,
           resizeMode: 'center',
         }}
       />
       </View>
 
-    <View style={[styles.ButtonContainer, {top: 20}]}>
+    <View style={styles.ButtonContainer}>
       {/*Login button*/}
       <TouchableOpacity style={[styles.button]} 
         onPress={() => {
@@ -60,6 +60,11 @@ export default function LoginScreen(){
       </TouchableOpacity>
 
       </View>
+
+    <View style={styles.block}>
+    </View>
+
+    </ScrollView>
     </View>
   );
 }
@@ -77,14 +82,13 @@ const styles = StyleSheet.create({
     display: 'flex',
     alignItems: 'center',
     maxWidth: '100%',
+    padding: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    height: '100%',
   },
   logoContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    bottom: 100,
   },
   title: {
     fontSize: 20,
