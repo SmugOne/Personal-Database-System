@@ -18,12 +18,7 @@ export default function LoginScreen(){
       <View style={styles.logoContainer}>
       <Image
         source={require('@/components/ui/image/Logo.png')}
-        style={{ 
-          width: '100%', 
-          height: 120, 
-          padding: 20,
-          resizeMode: 'center',
-        }}
+        style={styles.logo}
       />
       </View>
 
@@ -89,6 +84,12 @@ const styles = StyleSheet.create({
   logoContainer: {
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  logo: {
+    width: '100%',
+    height: 120,
+    padding: 20,
+    resizeMode: 'center',
   },
   title: {
     fontSize: 20,
