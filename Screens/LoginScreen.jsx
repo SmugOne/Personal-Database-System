@@ -1,19 +1,27 @@
 import React from "react";
-import {View, Text, StyleSheet, TouchableOpacity, ScrollView} from "react-native";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, } from "react-native";
 import {useNavigation } from "@react-navigation/native";
-//import {Center, Button} from "@/components/ui/gluestack-ui-provider";
 import {Image} from 'react-native';
+
+let password = false;
 
 export default function LoginScreen(){
   const navigation = useNavigation();
+
+  function LoginCheck() {
+    if (password === true) {
+      console.log('Login pressed');
+    } else {
+      console.log('Incorrect password');
+    }
+  }
 
   return (
     <View style={[styles.background, { backgroundColor: '#FFFFFF' }]}>
       <ScrollView>
         
-      <View style={styles.block}>
-      </View>
-      
+      <View style={styles.blockTop}></View>
+
       {/*Logo*/}
       <View style={styles.logoContainer}>
       <Image
@@ -22,44 +30,55 @@ export default function LoginScreen(){
       />
       </View>
 
-    <View style={styles.ButtonContainer}>
+      {/*Input fields*/}
+      <TextInput 
+        id="filled-basic" 
+        label="Filled" 
+        variant="Username" 
+        style={styles.input} 
+        placeholder="Username" 
+      />
+
+      <TextInput 
+        style={styles.input} 
+        id="filled-basic" 
+        label="Filled" 
+        variant="Password" 
+        placeholder="Password" 
+        autoComplete="current-password" 
+        type="password"
+      />
+
       {/*Login button*/}
-      <TouchableOpacity style={[styles.button]} 
-        onPress={() => {
-          navigation.navigate("SecurityEntry");
-          console.log('Login pressed');
-        }}
-      >
+      <View style={styles.ButtonContainer}>
+        <TouchableOpacity style={[styles.button]} 
+          onPress={() => 
+            {
+              navigation.navigate("SecurityEntry");
+              LoginCheck();
+            }
+          }>
         <Text style={styles.buttonText}>Login</Text>
-      </TouchableOpacity>
-
-      {/*Sign-up button*/}
-      <TouchableOpacity style={styles.button} 
-        onPress={() => {
-          navigation.navigate("Signup");
-          console.log('Sign-up pressed');
-        }}
-      >
-        <Text style={styles.buttonText}>Sign-up</Text>
-      </TouchableOpacity>
-        
-
-        {/*Local Entry button*/}
-      <TouchableOpacity style={styles.buttonContinue} 
-        onPress={() => {
-          navigation.navigate("Main");
-          console.log('Local Entry pressed');
-        }}
-      >
-        <Text style={[styles.buttonText, {fontSize: 9},]}>Continue without logging in</Text>
-      </TouchableOpacity>
-
+        </TouchableOpacity>
       </View>
 
-    <View style={styles.block}>
-    </View>
+      {/*New account or continue to local*/}
+      <View style={styles.linkContainer}>
+      <Text>
+        <Text onPress={() => {navigation.navigate("Signup");}}>
+          <Text style={styles.linkText}>Create a new account</Text>
+          </Text>
+          <Text> or </Text>
+        <Text onPress={() => {navigation.navigate("Main");}}>
+          <Text style={styles.linkText}>continue without logging in</Text>
+        </Text>
+      </Text>
+      </View>
 
-    </ScrollView>
+      <View style={styles.blockBottom}>
+      </View>
+
+      </ScrollView>
     </View>
   );
 }
@@ -72,31 +91,51 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
     height: '100%',
   },
-  ButtonContainer: {
-    flex: 3,
-    display: 'flex',
-    alignItems: 'center',
-    maxWidth: '100%',
-    padding: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   logo: {
     width: '100%',
     height: 120,
     padding: 20,
     resizeMode: 'center',
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#fff',
+  //containers
+  ButtonContainer: {
+    flex: 3,
+    display: 'flex',
+    alignItems: 'center',
+    maxWidth: '100%',
+    marginBottom: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+  logoContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flex: 1,
+    marginBottom: 40,
+  },
+  linkContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    adjustsFontSizeToFit: true,
+    marginBottom: 40,
+    display: 'flex',
+  },
+  //blocks
+  blockTop: {
+    backgroundColor: '#98C1D0',
+    height: 50,
+    width: '100%',
+    top: 0,
+    marginBottom: 40,
+  },
+  blockBottom: {
+    backgroundColor: '#98C1D0',
+    height: 50,
+    width: '100%',
+    bottom: 0,
+  },
+  //buttons
   button: {
     marginVertical: 9,
     paddingVertical: 20,
@@ -106,22 +145,17 @@ const styles = StyleSheet.create({
     width: '40%',
     alignItems: 'center',
   },
-  buttonContinue: {
-    marginVertical: 80,
-    paddingVertical: 20,
-    paddingHorizontal: 50,
-    backgroundColor: '#98C1D0',
-    borderRadius: 50,
-    width: '60%',
-  },
-  block: {
-    backgroundColor: '#98C1D0',
-    height: '10%',
-    display: 'flex',
-    alignItems: 'center',
-  },
   buttonText: {
     color: '#ffffff',
     fontWeight: '600',
+  },
+  linkText: {
+    color: '#007AFF',
+  },
+  input: {
+    height: 40,
+    margin: 12,
+    borderWidth: 1,
+    padding: 10,
   },
 });
