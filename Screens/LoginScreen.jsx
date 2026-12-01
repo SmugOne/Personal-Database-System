@@ -10,8 +10,6 @@ export default function LoginScreen(){
   const [password, setPassword] = useState("");
 
   function LoginCheck() {
-    console.log("Username:", username);
-    console.log("Password:", password);
 
     if (password === 'password') {
       navigation.navigate("SecurityEntry");

@@ -1,49 +1,137 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { Link } from "@react-navigation/native";
+import React, {useState} from "react";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput} from "react-native";
+import {useNavigation } from "@react-navigation/native";
 
 export default function Signup() {
   const navigation = useNavigation();
 
+  const [NewUsername, setUsername] = useState("");
+  const [NewPassword, setPassword] = useState("");
+
+  function newAccount() {
+    //CREATE TABLE Users (
+    //  userid INTEGER PRIMARY KEY AUTOINCREMENT,
+    //  username TEXT NOT NULL,
+    //  password TEXT NOT NULL
+    //);
+  }
+
   return (
-    <View style={styles.container}>
-        <Text style={styles.title}>Sign Up</Text>
+    <View style={styles.background}>
+      <ScrollView>
+      <View style={styles.blockTop}></View>
+
+      <Text style={{fontSize: 30, fontWeight: 'bold', textAlign: 'center', marginBottom: 20}}>Create New Account</Text>
+
+      {/*Input fields*/}
+      <View>
+        <TextInput
+          style={styles.input}
+          placeholder="Set new username"
+          value={NewUsername}
+          onChangeText={setUsername}
+        />
+
+        <TextInput 
+          style={styles.input}
+          placeholder="Set password"
+          secureTextEntry={true}
+          value={NewPassword}
+          onChangeText={setPassword}
+        />
+        </View>
+
+        <View style={styles.ButtonContainer}>
+          <TouchableOpacity style={[styles.button]} 
+            onPress={() => 
+              {
+                newAccount();
+              }
+            }>
+          <Text style={styles.buttonText}>Create Account</Text>
+          </TouchableOpacity>
+        </View>
+
+
+      <View style={styles.blockBottom}></View>
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
+  background: { 
+    padding: 20,
+    borderRadius: 10,
+    display: 'flex',
+    maxWidth: '100%',
+    height: '100%',
+  },
+  logo: {
+    width: '100%',
+    height: 120,
+    padding: 20,
+    resizeMode: 'center',
+  },
+  //containers
+  ButtonContainer: {
+    flex: 3,
+    display: 'flex',
+    alignItems: 'center',
+    maxWidth: '100%',
+    marginBottom: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  container2: {
-    backgroundColor: '#1cabdf',
-    padding: 20,
-    borderRadius: 10,
+  logoContainer: {
+    justifyContent: 'center',
     alignItems: 'center',
-    maxWidth: '100%',
+    flex: 1,
+    marginBottom: 40,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    color: '#fff',
+  linkContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
+    adjustsFontSizeToFit: true,
+    marginBottom: 40,
+    display: 'flex',
   },
+  //blocks
+  blockTop: {
+    backgroundColor: '#98C1D0',
+    height: 50,
+    width: '100%',
+    top: 0,
+    marginBottom: 40,
+  },
+  blockBottom: {
+    backgroundColor: '#98C1D0',
+    height: 50,
+    width: '100%',
+    bottom: 0,
+  },
+  //buttons
   button: {
-    marginVertical: 6,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    backgroundColor: '#007AFF',
-    borderRadius: 6,
+    marginVertical: 9,
+    paddingVertical: 20,
+    paddingHorizontal: 40,
+    backgroundColor: '#98C1D0',
+    borderRadius: 50,
     width: '40%',
     alignItems: 'center',
   },
   buttonText: {
     color: '#ffffff',
     fontWeight: '600',
+  },
+  linkText: {
+    color: '#007AFF',
+  },
+  input: {
+    height: 40,
+    margin: 12,
+    borderWidth: 1,
+    padding: 10,
   },
 });
