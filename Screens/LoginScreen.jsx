@@ -1,20 +1,25 @@
-import React from "react";
-import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, } from "react-native";
+import React, {useState} from "react";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput} from "react-native";
 import {useNavigation } from "@react-navigation/native";
 import {Image} from 'react-native';
-
-let password = false;
 
 export default function LoginScreen(){
   const navigation = useNavigation();
 
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
   function LoginCheck() {
-    if (password === true) {
-      console.log('Login pressed');
+    console.log("Username:", username);
+    console.log("Password:", password);
+
+    if (password === 'password') {
+      navigation.navigate("SecurityEntry");
     } else {
       console.log('Incorrect password');
     }
   }
+  
 
   return (
     <View style={[styles.background, { backgroundColor: '#FFFFFF' }]}>
@@ -31,35 +36,33 @@ export default function LoginScreen(){
       </View>
 
       {/*Input fields*/}
-      <TextInput 
-        id="filled-basic" 
-        label="Filled" 
-        variant="Username" 
-        style={styles.input} 
-        placeholder="Username" 
-      />
+      <View>
+        <TextInput
+          style={styles.input}
+          placeholder="Username"
+          value={username}
+          onChangeText={setUsername}
+        />
 
-      <TextInput 
-        style={styles.input} 
-        id="filled-basic" 
-        label="Filled" 
-        variant="Password" 
-        placeholder="Password" 
-        autoComplete="current-password" 
-        type="password"
-      />
+        <TextInput 
+          style={styles.input}
+          placeholder="Password"
+          secureTextEntry={true}
+          value={password}
+          onChangeText={setPassword}
+        />
 
-      {/*Login button*/}
-      <View style={styles.ButtonContainer}>
-        <TouchableOpacity style={[styles.button]} 
-          onPress={() => 
-            {
-              navigation.navigate("SecurityEntry");
-              LoginCheck();
-            }
-          }>
-        <Text style={styles.buttonText}>Login</Text>
-        </TouchableOpacity>
+        {/*Login button*/}
+        <View style={styles.ButtonContainer}>
+          <TouchableOpacity style={[styles.button]} 
+            onPress={() => 
+              {
+                LoginCheck();
+              }
+            }>
+          <Text style={styles.buttonText}>Login</Text>
+          </TouchableOpacity>
+        </View>
       </View>
 
       {/*New account or continue to local*/}
