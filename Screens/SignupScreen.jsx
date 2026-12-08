@@ -37,7 +37,7 @@ export default function Signup() {
         <Text style={{padding:0, fontWeight: 'bold',}}>Email (Optional):</Text>
         <TextInput 
           style={styles.input}
-          placeholder="Set email (Optional)"
+          placeholder="Set email"
           value={NewEmail}
           onChangeText={setEmail}
         />
