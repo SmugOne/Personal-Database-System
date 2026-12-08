@@ -6,12 +6,14 @@ export default function Signup() {
   const navigation = useNavigation();
 
   const [NewUsername, setUsername] = useState("");
+  const [NewEmail, setEmail] = useState("");
   const [NewPassword, setPassword] = useState("");
 
   function newAccount() {
     //CREATE TABLE Users (
     //  userid INTEGER PRIMARY KEY AUTOINCREMENT,
     //  username TEXT NOT NULL,
+    //  email TEXT NOT NULL,
     //  password TEXT NOT NULL
     //);
   }
@@ -25,13 +27,22 @@ export default function Signup() {
 
       {/*Input fields*/}
       <View>
+        <Text style={{padding:0, fontWeight: 'bold',}}>Username:</Text>
         <TextInput
           style={styles.input}
           placeholder="Set new username"
           value={NewUsername}
           onChangeText={setUsername}
         />
+        <Text style={{padding:0, fontWeight: 'bold',}}>Email (Optional):</Text>
+        <TextInput 
+          style={styles.input}
+          placeholder="Set email (Optional)"
+          value={NewEmail}
+          onChangeText={setEmail}
+        />
 
+        <Text style={{padding:0, fontWeight: 'bold',}}>Password:</Text>
         <TextInput 
           style={styles.input}
           placeholder="Set password"
