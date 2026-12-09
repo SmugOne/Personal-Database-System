@@ -12,13 +12,17 @@ export default function Signup() {
 
   async function newAccount() {
     const db = await SQLite.openDatabaseAsync('UsersDB.db');
-    await db.execAsync(`CREATE TABLE IF NOT EXISTS Users (
-        II INTEGER PRIMARY KEY AUTOINCREMENT,
-        Username TEXT NOT NULL,
-        Password TEXT NOT NULL,
-        Email TEXT,
-      );
-    `);
+    const existingUser = await db.getAllAsync('SELECT * FROM Users WHERE Username = ?', [NewUsername]);
+    if (existingUser.length > 0) {
+      alert('Username already exists. Please choose a different username.');
+      return;
+    }
+    const existingEmail = await db.getAllAsync('SELECT * FROM Users WHERE Email = ?', [NewEmail]);
+    if (existingEmail.length > 0) {
+      alert('Email already exists. Please choose a different email.');
+      return;
+    }
+    await db.runAsync('INSERT INTO Users (Username, Email, Password) VALUES (?, ?, ?)', [NewUsername, NewEmail, NewPassword]);
   }
 
   return (
@@ -59,6 +63,7 @@ export default function Signup() {
           <TouchableOpacity style={[styles.button]} 
             onPress={() => 
               {
+                //insert Modal to confirm account creation
                 newAccount();
               }
             }>
