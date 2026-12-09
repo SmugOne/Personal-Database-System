@@ -1,6 +1,7 @@
 import React, {useState} from "react";
 import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput} from "react-native";
 import {useNavigation } from "@react-navigation/native";
+import * as SQLite from 'expo-sqlite';
 
 export default function Signup() {
   const navigation = useNavigation();
@@ -9,13 +10,15 @@ export default function Signup() {
   const [NewEmail, setEmail] = useState("");
   const [NewPassword, setPassword] = useState("");
 
-  function newAccount() {
-    //CREATE TABLE Users (
-    //  userid INTEGER PRIMARY KEY AUTOINCREMENT,
-    //  username TEXT NOT NULL,
-    //  email TEXT NOT NULL,
-    //  password TEXT NOT NULL
-    //);
+  async function newAccount() {
+    const db = await SQLite.openDatabaseAsync('UsersDB.db');
+    await db.execAsync(`CREATE TABLE IF NOT EXISTS Users (
+        II INTEGER PRIMARY KEY AUTOINCREMENT,
+        Username TEXT NOT NULL,
+        Password TEXT NOT NULL,
+        Email TEXT,
+      );
+    `);
   }
 
   return (
