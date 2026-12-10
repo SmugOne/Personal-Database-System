@@ -1,11 +1,21 @@
 import React, {useState} from "react";
-import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput} from "react-native";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Modal} from "react-native";
 import {useNavigation } from "@react-navigation/native";
 import * as SQLite from 'expo-sqlite';
 
 export default function Signup() {
   const navigation = useNavigation();
 
+  //Confirm make new account modal
+  const [open, setOpen] = useState(false);
+  const handleClose = () => {
+    setOpen(false);
+  }
+  const handleOpen = () => {
+    setOpen(true);
+  }
+
+  //User Input
   const [NewUsername, setUsername] = useState("");
   const [NewEmail, setEmail] = useState("");
   const [NewPassword, setPassword] = useState("");
@@ -63,7 +73,7 @@ export default function Signup() {
           <TouchableOpacity style={[styles.button]} 
             onPress={() => 
               {
-                //insert Modal to confirm account creation
+                handleOpen();
                 newAccount();
               }
             }>
