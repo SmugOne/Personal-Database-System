@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Modal} from "react-native";
+import {View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Modal, Alert} from "react-native";
 import {useNavigation } from "@react-navigation/native";
 import * as SQLite from 'expo-sqlite';
 
@@ -24,12 +24,12 @@ export default function Signup() {
     const db = await SQLite.openDatabaseAsync('UsersDB.db');
     const existingUser = await db.getAllAsync('SELECT * FROM Users WHERE Username = ?', [NewUsername]);
     if (existingUser.length > 0) {
-      alert('Username already exists. Please choose a different username.');
+      Alert.alert("Error", "Username already exists. Please choose a different username.");
       return;
     }
     const existingEmail = await db.getAllAsync('SELECT * FROM Users WHERE Email = ?', [NewEmail]);
     if (existingEmail.length > 0) {
-      alert('Email already exists. Please choose a different email.');
+      Alert.alert("Error", "Email already exists. Please choose a different email.");
       return;
     }
     await db.runAsync('INSERT INTO Users (Username, Email, Password) VALUES (?, ?, ?)', [NewUsername, NewEmail, NewPassword]);
@@ -73,12 +73,51 @@ export default function Signup() {
           <TouchableOpacity style={[styles.button]} 
             onPress={() => 
               {
+                if (NewUsername === "" || NewPassword === "") {
+                  Alert.alert("Error","Please fill in all required fields.");
+                  return;
+                }
+                else if (NewPassword.length < 6) {
+                  Alert.alert("Error", "Password must be at least 6 characters long.");
+                  return;
+                }
                 handleOpen();
-                newAccount();
               }
             }>
           <Text style={styles.buttonText}>Create Account</Text>
           </TouchableOpacity>
+        </View>
+
+        {/*Confirm account creation*/}
+        <View>
+          <Modal visible={open} animationType="fade" transparent={true}>
+            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0, 0, 0, 0.5)'}}>
+              <View style={{backgroundColor: 'white', padding: 20, borderRadius: 10, width: '80%'}}>
+                <Text style={{fontSize: 20, fontWeight: 'bold', textAlign: 'center'}}>Proceed with Account Creation?</Text>
+
+                <View style={styles.ButtonContainer}>
+                  <TouchableOpacity style={[styles.button]} 
+                    onPress={() => 
+                      {
+                        newAccount();
+                      }
+                    }>
+                  <Text style={styles.buttonText}>Yes</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={[styles.button]} 
+                    onPress={() => 
+                      {
+                        Modal.setVisible(false);
+                      }
+                    }>
+                  <Text style={styles.buttonText}>No</Text>
+                  </TouchableOpacity>
+                </View>
+                
+              </View>
+            </View>
+          </Modal>
+
         </View>
 
 
