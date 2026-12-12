@@ -21,7 +21,9 @@ export default function Signup() {
   const [NewPassword, setPassword] = useState("");
 
   async function newAccount() {
+    
     const db = await SQLite.openDatabaseAsync('UsersDB.db');
+
     const existingUser = await db.getAllAsync('SELECT * FROM Users WHERE Username = ?', [NewUsername]);
     if (existingUser.length > 0) {
       Alert.alert("Error", "Username already exists. Please choose a different username.");
